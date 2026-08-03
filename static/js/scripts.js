@@ -1,180 +1,104 @@
-const content_dir = 'contents/'
-const config_file = 'config.yml'
-const section_names = ['about', 'publications', 'awards', 'project', 'service', 'news', 'resources', 'fun-tidbits']
+const content_dir = (() => {
+    const path = window.location.pathname;
+    if (path.includes('/publications/')) return '../contents/';
+    return 'contents/';
+})();
 
-// Title override function to ensure correct title display
-function ensureCorrectTitle() {
-    // Force title to be "Xuan Ouyang Homepage"
-    if (document.title !== "Xuan Ouyang Homepage") {
-        document.title = "Xuan Ouyang Homepage";
-    }
+const TAB_FILES = {
+    awards: 'awards.txt',
+    service: 'service.txt',
+    resources: 'resources.txt',
+    'fun-tidbits': 'misc.txt',
+};
+
+function parseNewsToTimeline(markdown) {
+    const lines = markdown.split('\n').filter(line => line.trim().startsWith('-'));
+    let html = '<div class="news-timeline news-always-open">';
+    lines.forEach((line, i) => {
+        const match = line.match(/^-\s+\*\*(.+?)\*\*:\s*(.+)$/);
+        if (match) {
+            const date = match[1];
+            const content = marked.parseInline(match[2]);
+            html += `
+                <div class="news-item open">
+                    <div class="news-header">
+                        <span class="news-date">${date}</span>
+                    </div>
+                    <div class="news-body">${content}</div>
+                </div>`;
+        }
+    });
+    html += '</div>';
+    return html;
 }
 
-// Call immediately
-ensureCorrectTitle();
-
-window.addEventListener('DOMContentLoaded', event => {
-    // Explicitly set the document title
-    document.title = "Xuan Ouyang Homepage";
-
-    // Set an interval to keep checking the title
-    setInterval(ensureCorrectTitle, 500);
-
-    // Activate Bootstrap scrollspy on the main nav element
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            offset: 74,
-        });
-    };
-
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
-            }
-        });
+function limitPublications(html, max) {
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = html;
+    const intro = wrapper.querySelector('p');
+    if (intro && !intro.closest('.publication-item')) intro.remove();
+    const items = wrapper.querySelectorAll('.publication-item');
+    items.forEach((item, i) => {
+        if (i >= max) item.remove();
     });
+    return wrapper.innerHTML;
+}
 
+function filterOpusProject(html) {
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = html;
+    wrapper.querySelectorAll('.project-card').forEach(card => {
+        const title = card.querySelector('.project-title')?.textContent?.trim();
+        if (title !== 'OPUS') card.remove();
+    });
+    return wrapper.innerHTML;
+}
 
-    // Yaml
-    fetch(content_dir + config_file)
-        .then(response => response.text())
-        .then(text => {
-            const yml = jsyaml.load(text);
-            Object.keys(yml).forEach(key => {
-                try {
-                    // 跳过title元素，避免覆盖HTML中设置的标题
-                    if (key !== 'title') {
-                    document.getElementById(key).innerHTML = yml[key];
-                    }
-                } catch {
-                    console.log("Unknown id and value: " + key + "," + yml[key].toString())
-                }
-
-            })
-        })
-        .catch(error => console.log(error));
-
-
-    // Marked
+window.addEventListener('DOMContentLoaded', () => {
     marked.use({ mangle: false, headerIds: false });
-    const promises = section_names.map(name =>
+
+    const isPublicationsPage = window.location.pathname.includes('/publications/');
+
+    const sectionsToLoad = isPublicationsPage
+        ? [{ name: 'publications', target: 'publications-md' }]
+        : [
+            { name: 'about', target: 'about-md' },
+            { name: 'publications', target: 'publications-preview-md', limit: 3 },
+            { name: 'project', target: 'project-md', filterOpus: true },
+            { name: 'awards', target: 'awards-md' },
+            { name: 'service', target: 'service-md' },
+            { name: 'news', target: 'news-md' },
+            { name: 'resources', target: 'resources-md' },
+            { name: 'fun-tidbits', target: 'fun-tidbits-md' },
+        ];
+
+    const promises = sectionsToLoad.map(({ name, target, limit, filterOpus }) =>
         fetch(content_dir + name + '.md')
             .then(response => response.text())
             .then(markdown => {
-                const html = marked.parse(markdown);
-                document.getElementById(name + '-md').innerHTML = html;
-                
-                // 如果是publications部分，初始化抽象按钮事件监听器
-                if (name === 'publications') {
-                    initPublicationInteractions();
+                const el = document.getElementById(target);
+                if (!el) return;
+
+                if (name === 'news') {
+                    el.innerHTML = parseNewsToTimeline(markdown);
+                } else {
+                    let html = marked.parse(markdown);
+                    if (limit) html = limitPublications(html, limit);
+                    if (filterOpus) html = filterOpusProject(html);
+                    el.innerHTML = html;
                 }
             })
     );
 
     Promise.all(promises)
         .then(() => {
-            // MathJax
-            MathJax.typeset();
-            
-            // Refresh ScrollSpy
-            const scrollSpy = bootstrap.ScrollSpy.getInstance(document.body);
-            if (scrollSpy) {
-                scrollSpy.refresh();
+            if (typeof MathJax !== 'undefined') MathJax.typeset();
+
+            if (typeof initUI === 'function') initUI();
+
+            if (window.location.hash && typeof window.scrollToAnchor === 'function') {
+                window.scrollToAnchor();
             }
         })
         .catch(error => console.log(error));
 });
-
-window.addEventListener('load', () => {
-    // Refresh ScrollSpy again after all resources are loaded
-    const scrollSpy = bootstrap.ScrollSpy.getInstance(document.body);
-    if (scrollSpy) {
-        scrollSpy.refresh();
-    }
-});
-
-// 初始化publication交互功能
-function initPublicationInteractions() {
-    // 等待DOM完全加载
-    setTimeout(() => {
-        // 为每个Abstract按钮添加点击事件
-        const abstractButtons = document.querySelectorAll('.abstract-btn');
-        
-        abstractButtons.forEach(button => {
-            // 默认状态为关闭，设置按钮文本为Abstract
-            button.textContent = 'Abstract';
-
-            const publicationItem = button.closest('.publication-item');
-            const abstract = publicationItem.querySelector('.publication-abstract');
-            if (abstract) {
-                abstract.classList.add('is-hidden');
-            }
-            
-            button.addEventListener('click', function(e) {
-                e.preventDefault();
-                // 获取相应的abstract元素
-                const publicationItem = this.closest('.publication-item');
-                const abstract = publicationItem.querySelector('.publication-abstract');
-                
-                // 切换显示状态
-                const isHidden = abstract.classList.contains('is-hidden');
-                abstract.classList.toggle('is-hidden', !isHidden);
-                
-                // 更改按钮文本
-                if (abstract.classList.contains('is-hidden')) {
-                    this.textContent = 'Abstract';
-                } else {
-                    this.textContent = 'Hide Abstract';
-                }
-                
-                // 检查滚动区域是否有溢出
-                checkPublicationsOverflow();
-            });
-        });
-        
-        // 为每个publication标题添加点击事件（整个条目可点击）
-        const publicationTitles = document.querySelectorAll('.publication-title h3');
-        
-        publicationTitles.forEach(title => {
-            title.addEventListener('click', function() {
-                // 这里可以添加链接跳转或其他操作
-                const publicationItem = this.closest('.publication-item');
-                const links = publicationItem.querySelector('.publication-links a');
-                
-                // 如果有链接，打开第一个链接
-                if (links) {
-                    window.open(links.href, '_blank');
-                }
-            });
-        });
-        
-        // 检查是否有溢出
-        checkPublicationsOverflow();
-        
-        // 监听窗口大小变化，重新检查溢出
-        window.addEventListener('resize', checkPublicationsOverflow);
-    }, 1000); // 给一点时间让marked.js渲染完成
-}
-
-// 检查publications区域是否有溢出
-function checkPublicationsOverflow() {
-    const publicationsContainer = document.querySelector('.publications-container');
-    const publicationsMd = document.getElementById('publications-md');
-    
-    if (publicationsContainer && publicationsMd) {
-        // 检查内容高度是否超过容器高度
-        if (publicationsMd.scrollHeight > publicationsMd.clientHeight) {
-            publicationsContainer.classList.add('has-overflow');
-        } else {
-            publicationsContainer.classList.remove('has-overflow');
-        }
-    }
-} 
