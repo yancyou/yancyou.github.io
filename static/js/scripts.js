@@ -63,7 +63,7 @@ window.addEventListener('DOMContentLoaded', () => {
         ? [{ name: 'publications', target: 'publications-md' }]
         : [
             { name: 'about', target: 'about-md' },
-            { name: 'publications', target: 'publications-preview-md', limit: 3 },
+            { name: 'publications', target: 'publications-preview-md', limit: 4 },
             { name: 'project', target: 'project-md', filterOpus: true },
             { name: 'awards', target: 'awards-md' },
             { name: 'service', target: 'service-md' },

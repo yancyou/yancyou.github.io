@@ -67,7 +67,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
      <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Zefan Cai<span class="author-marker">*</span>, Junjie Hu<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>Under Review</em>
+    <em>EMNLP 2026 (Findings)</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
@@ -94,6 +94,31 @@ For full paper list (not now, but I'm sure there will be more great work in the 
   </div>
   <div class="publication-links">
     <a href="https://arxiv.org/pdf/2606.21803" target="_blank">
+      <i class="bi bi-file-earmark-text"></i> Paper
+    </a>
+    <a href="javascript:void(0);" target="_blank">
+      <i class="bi bi-github"></i> Code
+    </a>
+  </div>
+</div>
+
+<div class="publication-item">
+  <div class="publication-title">
+    <h3>Text-to-(Single-or-Multi)-SQL: Bridging Real-World Needs with Spider</h3>
+    <button class="abstract-btn">Abstract</button>
+  </div>
+  <div class="publication-meta">
+    <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Yujian Gan<span class="author-marker">*</span>, Yuxi Lin<span class="author-marker"></span>, Zhilin Zhang, Jinxia Xie, Vassilis Routsis<span class="author-marker">†</span>
+  </div>
+  <div class="publication-venue">
+    <em>EMNLP 2026 (Findings)</em>
+  </div>
+  <div class="publication-abstract">
+    <span class="abstract-title">Abstract:</span>
+    Text-to-SQL systems allow users to interact with databases using natural language, but most assume that each question must be answered by a single SQL query. However, many real-world information needs, such as multi-step analysis or composite reporting, are more naturally fulfilled by generating multiple simpler SQL queries. To address this gap, we introduce SpiderS, the first benchmark designed for the Text-to-Multi-SQL task. Built on top of the Spider dataset, SpiderS provides both single-query and multi-query solutions for each question when applicable. We also propose a more flexible evaluation protocol that accepts any prediction covering the required information, regardless of the number or structure of queries. Experimental results across several large language models show that allowing multi-query outputs improves execution accuracy. However, current models demonstrate fragility: even a minor prompt change to support multi-query generation can significantly degrade performance on the Spider benchmark. To improve robustness, we introduce a lightweight router that decides whether to generate a single or multiple SQL for a given question, leading to substantial performance gains. Our work bridges single-query assumptions and real-world multi-query needs, advancing Text-to-SQL research. We will release the code and dataset on GitHub.
+  </div>
+  <div class="publication-links">
+    <a href="javascript:void(0);" target="_blank">
       <i class="bi bi-file-earmark-text"></i> Paper
     </a>
     <a href="javascript:void(0);" target="_blank">
@@ -154,24 +179,24 @@ For full paper list (not now, but I'm sure there will be more great work in the 
 
 <div class="publication-item">
   <div class="publication-title">
-    <h3>From Single-SQL to Multi-SQL: Bridging Real-World Needs with the SpiderS Benchmark</h3>
+    <h3>EvoPool: Evolutionary Programmatic Annotation for Label-Efficient Specialized Supervision</h3>
     <button class="abstract-btn">Abstract</button>
   </div>
   <div class="publication-meta">
-    <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Yujian Gan<span class="author-marker">*</span>, Yuxi Lin<span class="author-marker"></span>, Zhilin Zhang, Jinxia Xie, Vassilis Routsis<span class="author-marker">†</span>
+    Tianyi Xu, Yaolun Zhang, <strong>Xuan Ouyang</strong>, Huazheng Wang<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>under Review</em>
+    <em>EMNLP 2026 (Findings)</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
-    Text-to-SQL systems allow users to interact with databases using natural language, but most assume that each question must be answered by a single SQL query. However, many real-world information needs, such as multi-step analysis or composite reporting, are more naturally fulfilled by generating multiple simpler SQL queries. To address this gap, we introduce SpiderS, the first benchmark designed for the Text-to-Multi-SQL task. Built on top of the Spider dataset, SpiderS provides both single-query and multi-query solutions for each question when applicable. We also propose a more flexible evaluation protocol that accepts any prediction covering the required information, regardless of the number or structure of queries. Experimental results across several large language models show that allowing multi-query outputs improves execution accuracy. However, current models demonstrate fragility: even a minor prompt change to support multi-query generation can significantly degrade performance on the Spider benchmark. To improve robustness, we introduce a lightweight router that decides whether to generate a single or multiple SQL for a given question, leading to substantial performance gains. Our work bridges single-query assumptions and real-world multi-query needs, advancing Text-to-SQL research. We will release the code and dataset on GitHub.
+    Large language models excel at general tasks but underperform smaller supervised models in specialized, high-stakes domains where training labels are costly. We address this regime with EvoPool, an evolutionary multi-agent framework inspired by Darwinian evolution. Three specialized agents iteratively propose executable annotator code, a small validation set provides a fitness signal, and a deterministic gate keeps only annotators that pass viability, diversity, and marginal-contribution checks across generations. Pool votes are mapped to soft training labels by EvoAgg, a text-aware aggregator combining semantic features with annotator-vote features. The authored pool runs at near-zero per-example cost and is 4500 to 31000× faster than LLM annotation on 100K examples. Across 7 of 8 LLM-weak specialized and complex tasks spanning biomedical relation extraction, legal-clause classification, complex reasoning, and dense multi-label biomedical classification, EvoPool beats the strongest LLM annotation baseline by an average +0.141 macro-F1, peaking at +0.301 on ChemProt and +0.265 on PubMed.
   </div>
   <div class="publication-links">
-    <a href="javascript:void(0);" target="_blank">
+    <a href="https://arxiv.org/abs/2606.01617" target="_blank">
       <i class="bi bi-file-earmark-text"></i> Paper
     </a>
-    <a href="javascript:void(0);" target="_blank">
+    <a href="https://github.com/tianyi0216/EvoPool" target="_blank">
       <i class="bi bi-github"></i> Code
     </a>
   </div>
