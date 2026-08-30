@@ -32,15 +32,27 @@ function parseNewsToTimeline(markdown) {
     return html;
 }
 
-function limitPublications(html, max) {
+const SELECTED_PUBLICATIONS = [
+    'OPUS: Towards Efficient and Principled Data Selection',
+    'MelTrim: Coarse-to-Fine Data Pruning for Speech Classification',
+    'Test-Time Training with Next-Token Prediction',
+    'Text-to-(Single-or-Multi)-SQL: Bridging Real-World Needs with Spider',
+];
+
+function limitPublications(html, selectedTitles) {
     const wrapper = document.createElement('div');
     wrapper.innerHTML = html;
     const intro = wrapper.querySelector('p');
     if (intro && !intro.closest('.publication-item')) intro.remove();
-    const items = wrapper.querySelectorAll('.publication-item');
-    items.forEach((item, i) => {
-        if (i >= max) item.remove();
-    });
+    const items = [...wrapper.querySelectorAll('.publication-item')];
+    const picked = selectedTitles
+        .map(title => items.find(item => {
+            const text = item.querySelector('h3')?.textContent?.trim() || '';
+            return text.startsWith(title) || text.includes(title);
+        }))
+        .filter(Boolean);
+    items.forEach(item => item.remove());
+    picked.forEach(item => wrapper.appendChild(item));
     return wrapper.innerHTML;
 }
 
@@ -63,7 +75,7 @@ window.addEventListener('DOMContentLoaded', () => {
         ? [{ name: 'publications', target: 'publications-md' }]
         : [
             { name: 'about', target: 'about-md' },
-            { name: 'publications', target: 'publications-preview-md', limit: 4 },
+            { name: 'publications', target: 'publications-preview-md', selected: SELECTED_PUBLICATIONS },
             { name: 'project', target: 'project-md', filterOpus: true },
             { name: 'awards', target: 'awards-md' },
             { name: 'service', target: 'service-md' },
@@ -72,7 +84,7 @@ window.addEventListener('DOMContentLoaded', () => {
             { name: 'fun-tidbits', target: 'fun-tidbits-md' },
         ];
 
-    const promises = sectionsToLoad.map(({ name, target, limit, filterOpus }) =>
+    const promises = sectionsToLoad.map(({ name, target, selected, filterOpus }) =>
         fetch(content_dir + name + '.md')
             .then(response => response.text())
             .then(markdown => {
@@ -83,7 +95,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     el.innerHTML = parseNewsToTimeline(markdown);
                 } else {
                     let html = marked.parse(markdown);
-                    if (limit) html = limitPublications(html, limit);
+                    if (selected) html = limitPublications(html, selected);
                     if (filterOpus) html = filterOpusProject(html);
                     el.innerHTML = html;
                 }

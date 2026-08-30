@@ -69,6 +69,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
   <div class="publication-venue">
     <em>EMNLP 2026 (Findings)</em>
   </div>
+  <div class="publication-highlight">Also accepted to the <a href="https://wdlctc.github.io/efficient-reasoning-2026/" target="_blank">2nd Workshop on Efficient Reasoning @ COLM 2026</a>.</div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
     Next-token prediction is the self-supervised signal that trains language models,
@@ -96,32 +97,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
     <a href="https://arxiv.org/pdf/2606.21803" target="_blank">
       <i class="bi bi-file-earmark-text"></i> Paper
     </a>
-    <a href="javascript:void(0);" target="_blank">
-      <i class="bi bi-github"></i> Code
-    </a>
-  </div>
-</div>
-
-<div class="publication-item">
-  <div class="publication-title">
-    <h3>Text-to-(Single-or-Multi)-SQL: Bridging Real-World Needs with Spider</h3>
-    <button class="abstract-btn">Abstract</button>
-  </div>
-  <div class="publication-meta">
-    <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Yujian Gan<span class="author-marker">*</span>, Yuxi Lin<span class="author-marker"></span>, Zhilin Zhang, Jinxia Xie, Vassilis Routsis<span class="author-marker">†</span>
-  </div>
-  <div class="publication-venue">
-    <em>EMNLP 2026 (Findings)</em>
-  </div>
-  <div class="publication-abstract">
-    <span class="abstract-title">Abstract:</span>
-    Text-to-SQL systems allow users to interact with databases using natural language, but most assume that each question must be answered by a single SQL query. However, many real-world information needs, such as multi-step analysis or composite reporting, are more naturally fulfilled by generating multiple simpler SQL queries. To address this gap, we introduce SpiderS, the first benchmark designed for the Text-to-Multi-SQL task. Built on top of the Spider dataset, SpiderS provides both single-query and multi-query solutions for each question when applicable. We also propose a more flexible evaluation protocol that accepts any prediction covering the required information, regardless of the number or structure of queries. Experimental results across several large language models show that allowing multi-query outputs improves execution accuracy. However, current models demonstrate fragility: even a minor prompt change to support multi-query generation can significantly degrade performance on the Spider benchmark. To improve robustness, we introduce a lightweight router that decides whether to generate a single or multiple SQL for a given question, leading to substantial performance gains. Our work bridges single-query assumptions and real-world multi-query needs, advancing Text-to-SQL research. We will release the code and dataset on GitHub.
-  </div>
-  <div class="publication-links">
-    <a href="javascript:void(0);" target="_blank">
-      <i class="bi bi-file-earmark-text"></i> Paper
-    </a>
-    <a href="javascript:void(0);" target="_blank">
+    <a href="https://github.com/yancyou/TTT-NTP.git" target="_blank">
       <i class="bi bi-github"></i> Code
     </a>
   </div>
@@ -169,6 +145,31 @@ For full paper list (not now, but I'm sure there will be more great work in the 
   </div>
   <div class="publication-links">
     <a href="https://arxiv.org/pdf/2601.09050" target="_blank">
+      <i class="bi bi-file-earmark-text"></i> Paper
+    </a>
+    <a href="javascript:void(0);" target="_blank">
+      <i class="bi bi-github"></i> Code
+    </a>
+  </div>
+</div>
+
+<div class="publication-item">
+  <div class="publication-title">
+    <h3>Text-to-(Single-or-Multi)-SQL: Bridging Real-World Needs with Spider</h3>
+    <button class="abstract-btn">Abstract</button>
+  </div>
+  <div class="publication-meta">
+    <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Yujian Gan<span class="author-marker">*</span>, Yuxi Lin<span class="author-marker"></span>, Zhilin Zhang, Jinxia Xie, Vassilis Routsis<span class="author-marker">†</span>
+  </div>
+  <div class="publication-venue">
+    <em>EMNLP 2026 (Findings)</em>
+  </div>
+  <div class="publication-abstract">
+    <span class="abstract-title">Abstract:</span>
+    Text-to-SQL systems allow users to interact with databases using natural language, but most assume that each question must be answered by a single SQL query. However, many real-world information needs, such as multi-step analysis or composite reporting, are more naturally fulfilled by generating multiple simpler SQL queries. To address this gap, we introduce SpiderS, the first benchmark designed for the Text-to-Multi-SQL task. Built on top of the Spider dataset, SpiderS provides both single-query and multi-query solutions for each question when applicable. We also propose a more flexible evaluation protocol that accepts any prediction covering the required information, regardless of the number or structure of queries. Experimental results across several large language models show that allowing multi-query outputs improves execution accuracy. However, current models demonstrate fragility: even a minor prompt change to support multi-query generation can significantly degrade performance on the Spider benchmark. To improve robustness, we introduce a lightweight router that decides whether to generate a single or multiple SQL for a given question, leading to substantial performance gains. Our work bridges single-query assumptions and real-world multi-query needs, advancing Text-to-SQL research. We will release the code and dataset on GitHub.
+  </div>
+  <div class="publication-links">
+    <a href="javascript:void(0);" target="_blank">
       <i class="bi bi-file-earmark-text"></i> Paper
     </a>
     <a href="javascript:void(0);" target="_blank">
