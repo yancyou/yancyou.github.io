@@ -69,7 +69,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
   <div class="publication-venue">
     <em>EMNLP 2026 (Findings)</em>
   </div>
-  <div class="publication-highlight">Also accepted to the <a href="https://wdlctc.github.io/efficient-reasoning-2026/" target="_blank">2nd Workshop on Efficient Reasoning @ COLM 2026</a>.</div>
+  <div class="publication-highlight"><a href="https://wdlctc.github.io/efficient-reasoning-2026/" target="_blank">Workshop on Efficient Reasoning @ COLM 2026</a></div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
     Next-token prediction is the self-supervised signal that trains language models,
