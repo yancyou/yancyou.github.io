@@ -35,25 +35,28 @@ For full paper list (not now, but I'm sure there will be more great work in the 
 
 <div class="publication-item">
   <div class="publication-title">
-    <h3>MelTrim: Coarse-to-Fine Data Pruning for Speech Classification</h3>
+    <h3>Loopback Transformer: Towards a Unified View of Residual Looped Transformers</h3>
     <button class="abstract-btn">Abstract</button>
   </div>
   <div class="publication-meta">
-    Shaobo Wang<span class="author-marker">*</span>, Tianle Niu<span class="author-marker">*</span>, <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Xintong Li, Zhengkun Ge, Yue Min, Xiaoqian Liu, Hankun Wang, Linfeng Zhang<span class="author-marker">†</span>
+     <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Zefan Cai<span class="author-marker">*</span>, Chenlong Zhang, Cheng Luo, Ke Wan, Junjie Hu<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>ACL 2026(Findings) Long Paper</em>
+    <em>Under Review</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
-    Dataset Pruning (DP) aims to construct a coreset that achieves performance comparable to the original, full dataset. However, few studies have explored DP in the context of Speech Classification (SC) tasks. Unlike image or text classification, SC is particularly challenging due to the difficulty in capturing the acoustic, semantic, and contextual representations. In this study, we propose a novel dataset pruning method for speech datasets, termed Meltrim, which uses a two-step coarse-to-fine framework designed to address these challenges. Specifically, in Step 1, Meltrim coarsely filters utterance-level redundant samples using DBSCAN clustering on Mel-Frequency Cepstral Coefficients (MFCC) features, which are first flattened and then reduced in dimensionality using UMAP. In Step 2, we perform frame-level redundancy pruning for each utterance via utility pruning, which aims to eliminate irrelevant frames within each utterance. To the best of our knowledge, this is the first dataset pruning approach designed for Speech Classification tasks, demonstrating outstanding performance compared to classical general DP methods. Notably, for the Speech Emotion Recognition, our method achieves up to a 49.5% improvement in WA (Weighted Accuracy) on the MEAD dataset. For the Speaker Identification tasks, it results in a 41.9% reduction in EER (Equal Error Rate) on the VoxCeleb1 dataset.
+    Looped Transformers reduce parameter count by repeatedly applying shared blocks, but parameter sharing alone does not determine how the results of repeated computation are reused. We take the depth-memory view of residual connections and analyze which representation is stored after each block application and how later reads weight it. A full block output contains both its input and its new update, so weighting that output also reweights the history already carried by the input. Reading individual updates instead, with the shared stack’s input kept on a separate path, gives separate controls over input strength, total update weight, and allocation across updates. The Loopback Transformer implements these controls: geometric decay sets the total update weight and supplies a recency prior, and attention learns how to allocate that weight. On ClimbMix, Loopback reaches lower validation loss than standard Transformer baselines with 40–75% of their Transformer parameters (excluding token embeddings and the output head) at reference scales from 191M to 3B, with training tokens and executed depth matched. It also has higher mean accuracy over thirteen downstream tasks at 1.4B and 3B. At 191M, 374M, and 778M, it has the lowest validation loss and the highest thirteen-task mean among the standard Transformer and seven looped residual designs.
   </div>
   <div class="publication-links">
-    <a href="https://aclanthology.org/2026.findings-acl.672.pdf" target="_blank">
+    <a href="https://arxiv.org/pdf/2611.07226" target="_blank">
       <i class="bi bi-file-earmark-text"></i> Paper
     </a>
-    <a href="https://github.com/turturturturtur/MelTrim.git" target="_blank">
+    <a href="https://github.com/yancyou/Loopback" target="_blank">
       <i class="bi bi-github"></i> Code
+    </a>
+    <a href="https://yancyou.github.io/Loopback_page" target="_blank">
+      <i class="bi bi-globe"></i> Project Website
     </a>
   </div>
 </div>
@@ -69,7 +72,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
   <div class="publication-venue">
     <em>EMNLP 2026 (Findings)</em>
   </div>
-  <div class="publication-highlight"><a href="https://wdlctc.github.io/efficient-reasoning-2026/" target="_blank">Workshop on Efficient Reasoning @ COLM 2026</a></div>
+  <div class="publication-highlight"><a href="https://wdlctc.github.io/efficient-reasoning-2026/" target="_blank">Workshop on Efficient Reasoning @ COLM 2026, Spotlight</a></div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
     Next-token prediction is the self-supervised signal that trains language models,
@@ -98,6 +101,56 @@ For full paper list (not now, but I'm sure there will be more great work in the 
       <i class="bi bi-file-earmark-text"></i> Paper
     </a>
     <a href="https://github.com/yancyou/TTT-NTP.git" target="_blank">
+      <i class="bi bi-github"></i> Code
+    </a>
+  </div>
+</div>
+
+<div class="publication-item">
+  <div class="publication-title">
+    <h3>STEPS: Selective On-Policy Self-Distillation for Reasoning</h3>
+    <button class="abstract-btn">Abstract</button>
+  </div>
+  <div class="publication-meta">
+    Jiaxuan Wang, <strong>Xuan Ouyang</strong>, Zhiyu Chen, Yulan Hu<span class="author-marker">†</span>, Lan-Zhe Guo<span class="author-marker">†</span>
+  </div>
+  <div class="publication-venue">
+    <em>Under Review</em>
+  </div>
+  <div class="publication-abstract">
+    <span class="abstract-title">Abstract:</span>
+    On-policy self-distillation (OPSD) uses a model as its own teacher under privileged context, providing token-level supervision on the model’s own reasoning trajectories. However, persistent all-token guidance can degrade training in our math RL setting. Such guidance may unnecessarily constrain non-critical tokens and reinforce biases induced by privileged information unavailable at inference. Motivated by these risks, we propose STEPS, a selective OPSD framework that controls the location, direction, and duration of distillation. STEPS identifies critical spans in student rollouts, applies forward KL to key spans or reverse KL to error spans, and gradually transitions to pure GRPO after a short distillation phase. Across four models from three families, STEPS improves mean accuracy over GRPO. On Qwen3-8B, it raises average accuracy across four math benchmarks and GPQA-Diamond by an absolute 2.76% with a strong annotator. Using the training policy as its own annotator yields an absolute mean gain of 1.90%, with an estimated 2.7% training-time overhead amortized over 300 steps. Controlled ablations support semantic span selection, class-specific KL directions, and the hand-off to GRPO. Together, these results support brief, targeted self-distillation as an efficient complement to reward-driven reasoning training.
+  </div>
+  <div class="publication-links">
+    <a href="https://arxiv.org/pdf/2605.10194" target="_blank">
+      <i class="bi bi-file-earmark-text"></i> Paper
+    </a>
+    <a href="javascript:void(0);" target="_blank">
+      <i class="bi bi-github"></i> Code
+    </a>
+  </div>
+</div>
+
+<div class="publication-item">
+  <div class="publication-title">
+    <h3>MelTrim: Coarse-to-Fine Data Pruning for Speech Classification</h3>
+    <button class="abstract-btn">Abstract</button>
+  </div>
+  <div class="publication-meta">
+    Shaobo Wang<span class="author-marker">*</span>, Tianle Niu<span class="author-marker">*</span>, <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Xintong Li, Zhengkun Ge, Yue Min, Xiaoqian Liu, Hankun Wang, Linfeng Zhang<span class="author-marker">†</span>
+  </div>
+  <div class="publication-venue">
+    <em>ACL 2026(Findings) Long Paper</em>
+  </div>
+  <div class="publication-abstract">
+    <span class="abstract-title">Abstract:</span>
+    Dataset Pruning (DP) aims to construct a coreset that achieves performance comparable to the original, full dataset. However, few studies have explored DP in the context of Speech Classification (SC) tasks. Unlike image or text classification, SC is particularly challenging due to the difficulty in capturing the acoustic, semantic, and contextual representations. In this study, we propose a novel dataset pruning method for speech datasets, termed Meltrim, which uses a two-step coarse-to-fine framework designed to address these challenges. Specifically, in Step 1, Meltrim coarsely filters utterance-level redundant samples using DBSCAN clustering on Mel-Frequency Cepstral Coefficients (MFCC) features, which are first flattened and then reduced in dimensionality using UMAP. In Step 2, we perform frame-level redundancy pruning for each utterance via utility pruning, which aims to eliminate irrelevant frames within each utterance. To the best of our knowledge, this is the first dataset pruning approach designed for Speech Classification tasks, demonstrating outstanding performance compared to classical general DP methods. Notably, for the Speech Emotion Recognition, our method achieves up to a 49.5% improvement in WA (Weighted Accuracy) on the MEAD dataset. For the Speaker Identification tasks, it results in a 41.9% reduction in EER (Equal Error Rate) on the VoxCeleb1 dataset.
+  </div>
+  <div class="publication-links">
+    <a href="https://aclanthology.org/2026.findings-acl.672.pdf" target="_blank">
+      <i class="bi bi-file-earmark-text"></i> Paper
+    </a>
+    <a href="https://github.com/turturturturtur/MelTrim.git" target="_blank">
       <i class="bi bi-github"></i> Code
     </a>
   </div>

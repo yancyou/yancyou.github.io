@@ -34,8 +34,9 @@ function parseNewsToTimeline(markdown) {
 
 const SELECTED_PUBLICATIONS = [
     'OPUS: Towards Efficient and Principled Data Selection',
-    'MelTrim: Coarse-to-Fine Data Pruning for Speech Classification',
+    'Loopback Transformer: Towards a Unified View of Residual Looped Transformers',
     'Test-Time Training with Next-Token Prediction',
+    'STEPS: Selective On-Policy Self-Distillation for Reasoning',
     'Text-to-(Single-or-Multi)-SQL: Bridging Real-World Needs with Spider',
 ];
 
