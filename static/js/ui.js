@@ -146,18 +146,17 @@ function initBackgroundParticles() {
 
     const ctx = canvas.getContext('2d', { alpha: false });
     const fontSize = 15;
-    const colStep = 22;
+    const colStep = 24;
     let drops = [];
-    let running = true;
+    let timer = 0;
     let scrolling = false;
     let scrollTimer = 0;
-    let lastDraw = 0;
 
     function palette() {
         const light = document.documentElement.getAttribute('data-theme') === 'light';
         return light
-            ? { fade: 'rgba(232, 236, 244, 0.18)', bright: 'rgba(0, 113, 227, 0.5)', dim: 'rgba(0, 113, 227, 0.14)', clear: '#e8ecf4' }
-            : { fade: 'rgba(5, 5, 5, 0.14)', bright: 'rgba(0, 255, 65, 0.68)', dim: 'rgba(0, 255, 65, 0.15)', clear: '#050505' };
+            ? { fade: 'rgba(232, 236, 244, 0.2)', bright: 'rgba(0, 113, 227, 0.5)', dim: 'rgba(0, 113, 227, 0.14)', clear: '#e8ecf4' }
+            : { fade: 'rgba(5, 5, 5, 0.16)', bright: 'rgba(0, 255, 65, 0.68)', dim: 'rgba(0, 255, 65, 0.15)', clear: '#050505' };
     }
 
     function resize() {
@@ -169,46 +168,51 @@ function initBackgroundParticles() {
         const p = palette();
         ctx.fillStyle = p.clear;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
     }
 
-    function draw(now) {
-        if (!running) return;
-        requestAnimationFrame(draw);
-        if (scrolling || now - lastDraw < 80) return;
-        lastDraw = now;
-
+    function draw() {
+        if (scrolling || document.hidden) return;
         const cw = canvas.width;
         const ch = canvas.height;
         const p = palette();
         ctx.fillStyle = p.fade;
         ctx.fillRect(0, 0, cw, ch);
-        ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
 
         for (let i = 0; i < drops.length; i++) {
             const y = drops[i];
             ctx.fillStyle = Math.random() > 0.96 ? p.bright : p.dim;
             ctx.fillText(Math.random() > 0.5 ? '1' : '0', i * colStep, y * fontSize);
             if (y * fontSize > ch && Math.random() > 0.97) drops[i] = 0;
-            else drops[i] += 0.65;
+            else drops[i] += 0.7;
+        }
+    }
+
+    function start() {
+        if (!timer) timer = setInterval(draw, 95);
+    }
+
+    function stop() {
+        if (timer) {
+            clearInterval(timer);
+            timer = 0;
         }
     }
 
     window.addEventListener('scroll', () => {
         scrolling = true;
         clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => { scrolling = false; }, 140);
+        scrollTimer = setTimeout(() => { scrolling = false; }, 160);
     }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
-        running = !document.hidden;
-        if (running) {
-            lastDraw = 0;
-            requestAnimationFrame(draw);
-        }
+        if (document.hidden) stop();
+        else start();
     });
 
     resize();
-    requestAnimationFrame(draw);
+    draw();
+    start();
     window.addEventListener('resize', resize);
     new MutationObserver(() => {
         const p = palette();
@@ -294,13 +298,11 @@ function attachMacResize({
         el.addEventListener('mouseenter', () => {
             if (container.classList.contains('resizing')) return;
             container.classList.add('edge-hover');
-            setResizeCursor(cursor);
         });
 
         el.addEventListener('mouseleave', () => {
             if (container.classList.contains('resizing')) return;
             container.classList.remove('edge-hover');
-            clearResizeCursor();
         });
 
         el.addEventListener('mousedown', (e) => {
