@@ -1,6 +1,7 @@
 /* UI interactions: windows, accordions, scroll reveal, lightbox */
 
 function initCustomCursor() {
+    return;
     if (window.matchMedia('(pointer: coarse)').matches) return;
     if (document.body.dataset.cursorInit) return;
     document.body.dataset.cursorInit = 'true';
@@ -150,6 +151,7 @@ function initMacWindows() {
 }
 
 function initBackgroundParticles() {
+    return;
     const canvas = document.getElementById('bg-canvas');
     if (!canvas || canvas.dataset.init) return;
     canvas.dataset.init = 'true';
@@ -267,23 +269,20 @@ function initBackgroundParticles() {
 }
 
 function initVisitorMap() {
-    const host = document.getElementById('visitor-map');
-    if (!host || host.dataset.init) return;
-    host.dataset.init = 'true';
-
-    const load = () => {
-        if (host.querySelector('#mmvst_globe')) return;
-        const script = document.createElement('script');
-        script.id = 'mmvst_globe';
-        script.src = 'https://mapmyvisitors.com/globe.js?d=PpsYFD7e2rJT3KxZ4DU90N29HVnlgvBJxbfXpZrFQyo';
-        host.appendChild(script);
+    const showGlobe = () => {
+        document.querySelectorAll('.mmvst_inner').forEach((el) => {
+            el.style.display = 'block';
+            el.style.visibility = 'visible';
+            el.style.opacity = '1';
+        });
+        document.querySelectorAll('.mmvst_outer').forEach((el) => {
+            el.style.visibility = 'visible';
+            el.style.opacity = '1';
+        });
+        window.dispatchEvent(new Event('scroll'));
     };
-
-    if ('requestIdleCallback' in window) {
-        requestIdleCallback(load, { timeout: 1800 });
-    } else {
-        setTimeout(load, 800);
-    }
+    window.addEventListener('load', () => setTimeout(showGlobe, 300));
+    setTimeout(showGlobe, 1500);
 }
 
 const RESIZE_CURSOR_CLASSES = ['tab-cursor-ns', 'tab-cursor-ew', 'tab-cursor-nwse', 'tab-cursor-nesw'];
