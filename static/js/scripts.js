@@ -105,8 +105,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
     Promise.all(promises)
         .then(() => {
-            if (typeof MathJax !== 'undefined') MathJax.typeset();
-
             if (typeof initUI === 'function') initUI();
 
             if (window.location.hash && typeof window.scrollToAnchor === 'function') {

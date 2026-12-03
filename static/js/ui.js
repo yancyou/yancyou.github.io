@@ -10,40 +10,32 @@ function initCustomCursor() {
     document.body.appendChild(cursor);
     document.body.classList.add('custom-cursor-active');
 
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let cursorX = mouseX;
-    let cursorY = mouseY;
-    let ticking = false;
-    cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+    let mouseX = -100;
+    let mouseY = -100;
+    let rafId = 0;
 
-    const move = () => {
-        cursorX += (mouseX - cursorX) * 0.28;
-        cursorY += (mouseY - cursorY) * 0.28;
-        cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
-        if (Math.abs(mouseX - cursorX) > 0.15 || Math.abs(mouseY - cursorY) > 0.15) {
-            requestAnimationFrame(move);
-        } else {
-            ticking = false;
-        }
+    const render = () => {
+        rafId = 0;
+        cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
     };
 
     document.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
-        if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(move);
+        if (!rafId) rafId = requestAnimationFrame(render);
+    }, { passive: true });
+
+    let isHover = false;
+    document.addEventListener('mouseover', (e) => {
+        const next = !!e.target.closest('a, button, .mac-tab, .pub-header, .traffic-light, input, textarea, [role="button"]');
+        if (next !== isHover) {
+            isHover = next;
+            cursor.classList.toggle('hover', next);
         }
     }, { passive: true });
 
-    document.addEventListener('mouseover', (e) => {
-        const target = e.target.closest('a, button, .mac-tab, .pub-header, .traffic-light, input, textarea, [role="button"]');
-        cursor.classList.toggle('hover', !!target);
-    }, { passive: true });
-
-    document.addEventListener('mousedown', () => cursor.classList.add('pressed'));
-    document.addEventListener('mouseup', () => cursor.classList.remove('pressed'));
+    document.addEventListener('mousedown', () => cursor.classList.add('pressed'), { passive: true });
+    document.addEventListener('mouseup', () => cursor.classList.remove('pressed'), { passive: true });
 }
 
 function initMenuBar() {
@@ -58,8 +50,13 @@ function initMenuBar() {
         });
     }
 
+    let wasScrolled = false;
     window.addEventListener('scroll', () => {
-        if (bar) bar.classList.toggle('scrolled', window.scrollY > 10);
+        const scrolled = window.scrollY > 10;
+        if (bar && scrolled !== wasScrolled) {
+            wasScrolled = scrolled;
+            bar.classList.toggle('scrolled', scrolled);
+        }
     }, { passive: true });
 
     const path = window.location.pathname;
@@ -148,26 +145,26 @@ function initBackgroundParticles() {
     canvas.dataset.init = 'true';
 
     const ctx = canvas.getContext('2d', { alpha: false });
-    const chars = '01';
-    const fontSize = 16;
+    const fontSize = 15;
+    const colStep = 22;
     let drops = [];
     let running = true;
+    let scrolling = false;
+    let scrollTimer = 0;
     let lastDraw = 0;
 
     function palette() {
         const light = document.documentElement.getAttribute('data-theme') === 'light';
         return light
-            ? { fade: 'rgba(232, 236, 244, 0.18)', bright: 'rgba(0, 113, 227, 0.55)', dim: 'rgba(0, 113, 227, 0.14)', clear: '#e8ecf4' }
-            : { fade: 'rgba(5, 5, 5, 0.12)', bright: 'rgba(0, 255, 65, 0.7)', dim: 'rgba(0, 255, 65, 0.16)', clear: '#050505' };
+            ? { fade: 'rgba(232, 236, 244, 0.18)', bright: 'rgba(0, 113, 227, 0.5)', dim: 'rgba(0, 113, 227, 0.14)', clear: '#e8ecf4' }
+            : { fade: 'rgba(5, 5, 5, 0.14)', bright: 'rgba(0, 255, 65, 0.68)', dim: 'rgba(0, 255, 65, 0.15)', clear: '#050505' };
     }
 
     function resize() {
         const scale = 0.5;
         canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
         canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
-        canvas.style.width = '100%';
-        canvas.style.height = '100%';
-        const cols = Math.ceil(canvas.width / fontSize);
+        const cols = Math.ceil(canvas.width / colStep);
         drops = Array.from({ length: cols }, () => Math.random() * canvas.height / fontSize);
         const p = palette();
         ctx.fillStyle = p.clear;
@@ -177,7 +174,7 @@ function initBackgroundParticles() {
     function draw(now) {
         if (!running) return;
         requestAnimationFrame(draw);
-        if (now - lastDraw < 48) return;
+        if (scrolling || now - lastDraw < 80) return;
         lastDraw = now;
 
         const cw = canvas.width;
@@ -190,11 +187,17 @@ function initBackgroundParticles() {
         for (let i = 0; i < drops.length; i++) {
             const y = drops[i];
             ctx.fillStyle = Math.random() > 0.96 ? p.bright : p.dim;
-            ctx.fillText(chars[Math.random() > 0.5 ? 1 : 0], i * fontSize, y * fontSize);
-            if (y * fontSize > ch && Math.random() > 0.975) drops[i] = 0;
-            else drops[i] += 0.55;
+            ctx.fillText(Math.random() > 0.5 ? '1' : '0', i * colStep, y * fontSize);
+            if (y * fontSize > ch && Math.random() > 0.97) drops[i] = 0;
+            else drops[i] += 0.65;
         }
     }
+
+    window.addEventListener('scroll', () => {
+        scrolling = true;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => { scrolling = false; }, 140);
+    }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
         running = !document.hidden;
@@ -215,29 +218,7 @@ function initBackgroundParticles() {
 }
 
 function initVisitorMap() {
-    const showGlobe = () => {
-        document.querySelectorAll('.mmvst_inner').forEach((el) => {
-            el.style.display = 'block';
-            el.style.visibility = 'visible';
-            el.style.opacity = '1';
-        });
-        document.querySelectorAll('.mmvst_outer').forEach((el) => {
-            el.style.visibility = 'visible';
-            el.style.opacity = '1';
-        });
-        const link = document.getElementById('mmvst_a');
-        if (link) {
-            link.removeAttribute('href');
-            link.setAttribute('role', 'presentation');
-        }
-        window.dispatchEvent(new Event('scroll'));
-    };
-    document.addEventListener('click', (e) => {
-        const link = e.target.closest('#mmvst_a, .visitor-map-body a[href*="mapmyvisitors"]');
-        if (link) e.preventDefault();
-    });
-    window.addEventListener('load', () => setTimeout(showGlobe, 300));
-    setTimeout(showGlobe, 1500);
+    /* Handled asynchronously by vercount.one */
 }
 
 const RESIZE_CURSOR_CLASSES = ['tab-cursor-ns', 'tab-cursor-ew', 'tab-cursor-nwse', 'tab-cursor-nesw'];
