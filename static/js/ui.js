@@ -8,28 +8,32 @@ function initCustomCursor() {
     const cursor = document.createElement('div');
     cursor.className = 'custom-cursor';
     document.body.appendChild(cursor);
+    document.body.classList.add('custom-cursor-active');
 
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
     let cursorX = mouseX;
     let cursorY = mouseY;
-    let lastTrail = 0;
+    let ticking = false;
+    cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
 
-    document.body.classList.add('custom-cursor-active');
+    const move = () => {
+        cursorX += (mouseX - cursorX) * 0.28;
+        cursorY += (mouseY - cursorY) * 0.28;
+        cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+        if (Math.abs(mouseX - cursorX) > 0.15 || Math.abs(mouseY - cursorY) > 0.15) {
+            requestAnimationFrame(move);
+        } else {
+            ticking = false;
+        }
+    };
 
     document.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
-
-        const now = performance.now();
-        if (now - lastTrail > 80) {
-            lastTrail = now;
-            const trail = document.createElement('div');
-            trail.className = 'cursor-trail';
-            trail.style.left = mouseX + 'px';
-            trail.style.top = mouseY + 'px';
-            document.body.appendChild(trail);
-            setTimeout(() => trail.remove(), 650);
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(move);
         }
     }, { passive: true });
 
@@ -40,17 +44,6 @@ function initCustomCursor() {
 
     document.addEventListener('mousedown', () => cursor.classList.add('pressed'));
     document.addEventListener('mouseup', () => cursor.classList.remove('pressed'));
-
-    function animate() {
-        const dx = mouseX - cursorX;
-        const dy = mouseY - cursorY;
-        cursorX += dx * 0.18;
-        cursorY += dy * 0.18;
-        cursor.style.left = cursorX + 'px';
-        cursor.style.top = cursorY + 'px';
-        requestAnimationFrame(animate);
-    }
-    animate();
 }
 
 function initMenuBar() {
@@ -154,116 +147,71 @@ function initBackgroundParticles() {
     if (!canvas || canvas.dataset.init) return;
     canvas.dataset.init = 'true';
 
-    const ctx = canvas.getContext('2d');
-    const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-    let w = 0;
-    let h = 0;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const chars = '01';
+    const fontSize = 16;
     let drops = [];
-    let particles = [];
-    let mouse = { x: -9999, y: -9999 };
-    const fontSize = 20;
-    let colW = fontSize;
     let running = true;
+    let lastDraw = 0;
+
+    function palette() {
+        const light = document.documentElement.getAttribute('data-theme') === 'light';
+        return light
+            ? { fade: 'rgba(232, 236, 244, 0.18)', bright: 'rgba(0, 113, 227, 0.55)', dim: 'rgba(0, 113, 227, 0.14)', clear: '#e8ecf4' }
+            : { fade: 'rgba(5, 5, 5, 0.12)', bright: 'rgba(0, 255, 65, 0.7)', dim: 'rgba(0, 255, 65, 0.16)', clear: '#050505' };
+    }
 
     function resize() {
-        w = window.innerWidth;
-        h = window.innerHeight;
-        const scale = 0.7;
-        canvas.width = Math.max(1, Math.floor(w * scale));
-        canvas.height = Math.max(1, Math.floor(h * scale));
-        canvas.style.width = w + 'px';
-        canvas.style.height = h + 'px';
-        colW = fontSize;
-        const cols = Math.ceil(canvas.width / colW);
+        const scale = 0.5;
+        canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
+        canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        const cols = Math.ceil(canvas.width / fontSize);
         drops = Array.from({ length: cols }, () => Math.random() * canvas.height / fontSize);
-        const count = Math.min(28, Math.floor((w * h) / 42000));
-        particles = Array.from({ length: count }, () => ({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            vx: (Math.random() - 0.5) * 0.25,
-            vy: (Math.random() - 0.5) * 0.25,
-            r: Math.random() * 1.2 + 0.3,
-            a: Math.random() * 0.25 + 0.05,
-        }));
+        const p = palette();
+        ctx.fillStyle = p.clear;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
 
-    window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX * (canvas.width / w);
-        mouse.y = e.clientY * (canvas.height / h);
-    }, { passive: true });
-
-    function getBgPalette() {
-        const light = document.documentElement.getAttribute('data-theme') === 'light';
-        if (light) {
-            return {
-                fade: 'rgba(235, 235, 240, 0.16)',
-                charBright: 'rgba(0, 113, 227, 0.42)',
-                charDim: 'rgba(0, 113, 227, 0.13)',
-                particle: (a) => `rgba(0, 113, 227, ${a * 0.85})`,
-                line: (o) => `rgba(0, 113, 227, ${o})`,
-            };
-        }
-        return {
-            fade: 'rgba(5, 5, 5, 0.08)',
-            charBright: 'rgba(0, 255, 65, 0.55)',
-            charDim: 'rgba(0, 255, 65, 0.12)',
-            particle: (a) => `rgba(0, 255, 65, ${a})`,
-            line: (o) => `rgba(0, 255, 65, ${o})`,
-        };
-    }
-
-    function draw() {
+    function draw(now) {
         if (!running) return;
+        requestAnimationFrame(draw);
+        if (now - lastDraw < 48) return;
+        lastDraw = now;
+
         const cw = canvas.width;
         const ch = canvas.height;
-        const palette = getBgPalette();
-        ctx.fillStyle = palette.fade;
+        const p = palette();
+        ctx.fillStyle = p.fade;
         ctx.fillRect(0, 0, cw, ch);
+        ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
 
-        ctx.font = `${fontSize}px "SF Mono", Menlo, monospace`;
-        drops.forEach((y, i) => {
-            const x = i * colW;
-            const char = chars[Math.floor(Math.random() * chars.length)];
-            const bright = Math.random() > 0.96;
-            ctx.fillStyle = bright ? palette.charBright : palette.charDim;
-            ctx.fillText(char, x, y * fontSize);
+        for (let i = 0; i < drops.length; i++) {
+            const y = drops[i];
+            ctx.fillStyle = Math.random() > 0.96 ? p.bright : p.dim;
+            ctx.fillText(chars[Math.random() > 0.5 ? 1 : 0], i * fontSize, y * fontSize);
             if (y * fontSize > ch && Math.random() > 0.975) drops[i] = 0;
-            drops[i] += 0.35 + Math.random() * 0.15;
-        });
-
-        particles.forEach(p => {
-            const dx = mouse.x - p.x;
-            const dy = mouse.y - p.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 140 && dist > 0) {
-                p.vx -= (dx / dist) * 0.02;
-                p.vy -= (dy / dist) * 0.02;
-            }
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vx *= 0.99;
-            p.vy *= 0.99;
-            if (p.x < 0) p.x = cw;
-            if (p.x > cw) p.x = 0;
-            if (p.y < 0) p.y = ch;
-            if (p.y > ch) p.y = 0;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = palette.particle(p.a);
-            ctx.fill();
-        });
-
-        requestAnimationFrame(draw);
+            else drops[i] += 0.55;
+        }
     }
 
     document.addEventListener('visibilitychange', () => {
         running = !document.hidden;
-        if (running) draw();
+        if (running) {
+            lastDraw = 0;
+            requestAnimationFrame(draw);
+        }
     });
 
     resize();
-    draw();
+    requestAnimationFrame(draw);
     window.addEventListener('resize', resize);
+    new MutationObserver(() => {
+        const p = palette();
+        ctx.fillStyle = p.clear;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }
 
 function initVisitorMap() {
@@ -1077,7 +1025,7 @@ ${' '.repeat(Math.max(1, arg.length + 2))}\\
 
     function startMatrix() {
         const ctx = matrixCanvas.getContext('2d');
-        const chars = '01アイウエオカキクケコサシスセソ';
+        const chars = '01';
         matrixCanvas.width = matrixCanvas.offsetWidth;
         matrixCanvas.height = matrixCanvas.offsetHeight;
         const fontSize = 14;

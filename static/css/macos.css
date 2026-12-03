@@ -30,7 +30,7 @@
     --highlight: #ff6b6b;
     --success: #30d158;
     --wallpaper-bg: #050505;
-    --wallpaper-canvas-opacity: 0.75;
+    --wallpaper-canvas-opacity: 0.88;
     --titlebar-bg: linear-gradient(180deg, #2a2a2c 0%, #1e1e20 100%);
     --terminal-matrix-opacity: 0.75;
 }
@@ -54,7 +54,7 @@ html[data-theme="light"] {
     --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
     --highlight: #d70015;
     --wallpaper-bg: #d1d1d6;
-    --wallpaper-canvas-opacity: 0.62;
+    --wallpaper-canvas-opacity: 0.78;
     --titlebar-bg: linear-gradient(180deg, #ececee 0%, #e3e3e8 100%);
     --terminal-matrix-opacity: 0.62;
 }
@@ -117,7 +117,6 @@ body {
         height 0.18s var(--ease-spring),
         background 0.15s ease,
         box-shadow 0.15s ease;
-    mix-blend-mode: screen;
 }
 
 .custom-cursor.hover {
@@ -141,16 +140,7 @@ body {
 }
 
 .cursor-trail {
-    position: fixed;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #00FF41;
-    pointer-events: none;
-    z-index: 99998;
-    transform: translate(-50%, -50%);
-    animation: trailFade 0.6s ease-out forwards;
-    mix-blend-mode: screen;
+    display: none;
 }
 
 @keyframes trailFade {
@@ -197,9 +187,7 @@ body.tab-resizing .custom-cursor {
 .aurora {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
     opacity: 0.35;
-    mix-blend-mode: screen;
 }
 
 .aurora-1 {
@@ -208,7 +196,6 @@ body.tab-resizing .custom-cursor {
     top: -10%;
     left: -5%;
     background: radial-gradient(circle, rgba(0, 255, 65, 0.18) 0%, transparent 70%);
-    animation: auroraDrift1 18s ease-in-out infinite alternate;
 }
 
 .aurora-2 {
@@ -217,7 +204,6 @@ body.tab-resizing .custom-cursor {
     bottom: -15%;
     right: -8%;
     background: radial-gradient(circle, rgba(10, 132, 255, 0.14) 0%, transparent 70%);
-    animation: auroraDrift2 22s ease-in-out infinite alternate;
 }
 
 @keyframes auroraDrift1 {
@@ -238,7 +224,6 @@ body.tab-resizing .custom-cursor {
         linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
     background-size: 40px 40px;
-    animation: gridPulse 4s ease-in-out infinite;
 }
 
 .wallpaper::after {
@@ -249,7 +234,6 @@ body.tab-resizing .custom-cursor {
         radial-gradient(ellipse 60% 50% at 20% 20%, rgba(0, 255, 65, 0.08) 0%, transparent 50%),
         radial-gradient(ellipse 40% 40% at 80% 70%, rgba(10, 132, 255, 0.06) 0%, transparent 50%),
         radial-gradient(ellipse 30% 30% at 60% 30%, rgba(0, 255, 65, 0.04) 0%, transparent 45%);
-    animation: glowShift 12s ease-in-out infinite alternate;
 }
 
 @keyframes gridPulse {
@@ -266,9 +250,7 @@ body.tab-resizing .custom-cursor {
 .orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.4;
-    animation: orbFloat 14s ease-in-out infinite;
+    opacity: 0.35;
 }
 
 .orb-1 {
@@ -315,8 +297,6 @@ body.tab-resizing .custom-cursor {
     height: 200px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(0,255,65,0.15) 0%, transparent 70%);
-    filter: blur(40px);
-    animation: spotPulse 6s ease-in-out infinite;
 }
 
 .glow-spot-1 { top: 20%; left: 30%; animation-delay: 0s; }
@@ -339,8 +319,7 @@ body.tab-resizing .custom-cursor {
         transparent 1px,
         transparent 3px
     );
-    opacity: 0.35;
-    animation: scanShift 8s linear infinite;
+    opacity: 0.22;
 }
 
 @keyframes scanShift {
@@ -350,7 +329,6 @@ body.tab-resizing .custom-cursor {
 
 html[data-theme="light"] .aurora {
     opacity: 0.5;
-    mix-blend-mode: multiply;
 }
 
 html[data-theme="light"] .aurora-1 {
@@ -611,8 +589,6 @@ html[data-theme="light"] .scanline {
     transition: box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
     opacity: 0;
     transform: translateY(24px);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
 }
 
 .mac-window.mac-resizable {
@@ -822,7 +798,7 @@ html[data-theme="light"] .mac-window:hover {
 }
 
 .mac-window {
-    will-change: transform, opacity;
+    will-change: auto;
 }
 
 .mac-title {
@@ -962,17 +938,25 @@ html[data-theme="light"] .mac-window:hover {
     transform: scale(1.1);
 }
 
+.visitor-footer-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+}
+
 .visitor-map-window {
-    overflow: visible;
+    width: min(360px, 100%);
+    margin: 0 auto;
+    overflow: hidden;
 }
 
 .visitor-map-body {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 240px;
-    padding: 8px 12px 16px;
-    overflow: visible;
+    min-height: 280px;
+    padding: 12px 16px 20px;
+    overflow: hidden;
 }
 
 .visitor-map-body .mmvst_outer,
@@ -988,7 +972,7 @@ html[data-theme="light"] .mac-window:hover {
 .visitor-map-body iframe,
 .visitor-map-body svg,
 .visitor-map-body .mmvst_outer {
-    max-width: 240px !important;
+    max-width: 280px !important;
 }
 
 .visitor-map-body #mmvst_a {
