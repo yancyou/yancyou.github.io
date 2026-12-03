@@ -962,6 +962,39 @@ html[data-theme="light"] .mac-window:hover {
     transform: scale(1.1);
 }
 
+.visitor-map-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+    padding: 8px 12px 16px;
+    overflow: hidden;
+}
+
+.visitor-map-body canvas,
+.visitor-map-body iframe,
+.visitor-map-body > div,
+.visitor-map-body svg {
+    max-width: 220px !important;
+    max-height: 220px !important;
+}
+
+.map-placeholder {
+    text-align: center;
+    color: var(--text-tertiary);
+}
+
+.map-placeholder i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.map-placeholder p {
+    margin: 0;
+    font-size: 13px;
+}
+
 .link-row {
     display: flex;
     justify-content: space-around;

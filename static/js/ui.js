@@ -22,7 +22,7 @@ function initCustomCursor() {
         mouseY = e.clientY;
 
         const now = performance.now();
-        if (now - lastTrail > 24) {
+        if (now - lastTrail > 80) {
             lastTrail = now;
             const trail = document.createElement('div');
             trail.className = 'cursor-trail';
@@ -161,19 +161,25 @@ function initBackgroundParticles() {
     let drops = [];
     let particles = [];
     let mouse = { x: -9999, y: -9999 };
-    const fontSize = 14;
+    const fontSize = 20;
     let colW = fontSize;
+    let running = true;
 
     function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+        w = window.innerWidth;
+        h = window.innerHeight;
+        const scale = 0.7;
+        canvas.width = Math.max(1, Math.floor(w * scale));
+        canvas.height = Math.max(1, Math.floor(h * scale));
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
         colW = fontSize;
-        const cols = Math.ceil(w / colW);
-        drops = Array.from({ length: cols }, () => Math.random() * h / fontSize);
-        const count = Math.min(50, Math.floor((w * h) / 22000));
+        const cols = Math.ceil(canvas.width / colW);
+        drops = Array.from({ length: cols }, () => Math.random() * canvas.height / fontSize);
+        const count = Math.min(28, Math.floor((w * h) / 42000));
         particles = Array.from({ length: count }, () => ({
-            x: Math.random() * w,
-            y: Math.random() * h,
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
             vx: (Math.random() - 0.5) * 0.25,
             vy: (Math.random() - 0.5) * 0.25,
             r: Math.random() * 1.2 + 0.3,
@@ -182,8 +188,8 @@ function initBackgroundParticles() {
     }
 
     window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
+        mouse.x = e.clientX * (canvas.width / w);
+        mouse.y = e.clientY * (canvas.height / h);
     }, { passive: true });
 
     function getBgPalette() {
@@ -207,9 +213,12 @@ function initBackgroundParticles() {
     }
 
     function draw() {
+        if (!running) return;
+        const cw = canvas.width;
+        const ch = canvas.height;
         const palette = getBgPalette();
         ctx.fillStyle = palette.fade;
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, cw, ch);
 
         ctx.font = `${fontSize}px "SF Mono", Menlo, monospace`;
         drops.forEach((y, i) => {
@@ -218,7 +227,7 @@ function initBackgroundParticles() {
             const bright = Math.random() > 0.96;
             ctx.fillStyle = bright ? palette.charBright : palette.charDim;
             ctx.fillText(char, x, y * fontSize);
-            if (y * fontSize > h && Math.random() > 0.975) drops[i] = 0;
+            if (y * fontSize > ch && Math.random() > 0.975) drops[i] = 0;
             drops[i] += 0.35 + Math.random() * 0.15;
         });
 
@@ -234,38 +243,47 @@ function initBackgroundParticles() {
             p.y += p.vy;
             p.vx *= 0.99;
             p.vy *= 0.99;
-            if (p.x < 0) p.x = w;
-            if (p.x > w) p.x = 0;
-            if (p.y < 0) p.y = h;
-            if (p.y > h) p.y = 0;
+            if (p.x < 0) p.x = cw;
+            if (p.x > cw) p.x = 0;
+            if (p.y < 0) p.y = ch;
+            if (p.y > ch) p.y = 0;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fillStyle = palette.particle(p.a);
             ctx.fill();
         });
 
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.hypot(dx, dy);
-                if (dist < 100) {
-                    ctx.strokeStyle = palette.line(0.05 * (1 - dist / 100));
-                    ctx.lineWidth = 0.5;
-                    ctx.beginPath();
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.stroke();
-                }
-            }
-        }
-
         requestAnimationFrame(draw);
     }
+
+    document.addEventListener('visibilitychange', () => {
+        running = !document.hidden;
+        if (running) draw();
+    });
 
     resize();
     draw();
     window.addEventListener('resize', resize);
+}
+
+function initVisitorMap() {
+    const host = document.getElementById('visitor-map');
+    if (!host || host.dataset.init) return;
+    host.dataset.init = 'true';
+
+    const load = () => {
+        if (host.querySelector('#mmvst_globe')) return;
+        const script = document.createElement('script');
+        script.id = 'mmvst_globe';
+        script.src = 'https://mapmyvisitors.com/globe.js?d=PpsYFD7e2rJT3KxZ4DU90N29HVnlgvBJxbfXpZrFQyo';
+        host.appendChild(script);
+    };
+
+    if ('requestIdleCallback' in window) {
+        requestIdleCallback(load, { timeout: 1800 });
+    } else {
+        setTimeout(load, 800);
+    }
 }
 
 const RESIZE_CURSOR_CLASSES = ['tab-cursor-ns', 'tab-cursor-ew', 'tab-cursor-nwse', 'tab-cursor-nesw'];
@@ -1175,6 +1193,7 @@ function initUI() {
     initCustomCursor();
     initTerminalProjects();
     initBackgroundParticles();
+    initVisitorMap();
 }
 
 window.initUI = initUI;
@@ -1190,6 +1209,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCustomCursor();
     initTerminalProjects();
     initBackgroundParticles();
+    initVisitorMap();
 });
 
 window.addEventListener('load', () => {
