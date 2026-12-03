@@ -186,16 +186,20 @@ body.tab-resizing .custom-cursor {
 }
 
 .bg-canvas {
-    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: var(--wallpaper-canvas-opacity);
+    transition: opacity 0.35s ease;
 }
 
 .aurora {
     position: absolute;
     border-radius: 50%;
-    filter: blur(48px);
-    opacity: 0.22;
+    filter: blur(80px);
+    opacity: 0.35;
     mix-blend-mode: screen;
-    animation: none !important;
 }
 
 .aurora-1 {
@@ -234,7 +238,7 @@ body.tab-resizing .custom-cursor {
         linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
     background-size: 40px 40px;
-    animation: none;
+    animation: gridPulse 4s ease-in-out infinite;
 }
 
 .wallpaper::after {
@@ -245,7 +249,7 @@ body.tab-resizing .custom-cursor {
         radial-gradient(ellipse 60% 50% at 20% 20%, rgba(0, 255, 65, 0.08) 0%, transparent 50%),
         radial-gradient(ellipse 40% 40% at 80% 70%, rgba(10, 132, 255, 0.06) 0%, transparent 50%),
         radial-gradient(ellipse 30% 30% at 60% 30%, rgba(0, 255, 65, 0.04) 0%, transparent 45%);
-    animation: none;
+    animation: glowShift 12s ease-in-out infinite alternate;
 }
 
 @keyframes gridPulse {
@@ -262,9 +266,9 @@ body.tab-resizing .custom-cursor {
 .orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(40px);
-    opacity: 0.28;
-    animation: none;
+    filter: blur(60px);
+    opacity: 0.4;
+    animation: orbFloat 14s ease-in-out infinite;
 }
 
 .orb-1 {
@@ -311,8 +315,8 @@ body.tab-resizing .custom-cursor {
     height: 200px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(0,255,65,0.15) 0%, transparent 70%);
-    filter: blur(24px);
-    animation: none;
+    filter: blur(40px);
+    animation: spotPulse 6s ease-in-out infinite;
 }
 
 .glow-spot-1 { top: 20%; left: 30%; animation-delay: 0s; }
@@ -326,7 +330,17 @@ body.tab-resizing .custom-cursor {
 
 /* Scanline shimmer — subtle CRT feel */
 .scanline {
-    display: none;
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.06) 0px,
+        rgba(0, 0, 0, 0.06) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    opacity: 0.35;
+    animation: scanShift 8s linear infinite;
 }
 
 @keyframes scanShift {
@@ -975,6 +989,15 @@ html[data-theme="light"] .mac-window:hover {
 .visitor-map-body svg,
 .visitor-map-body .mmvst_outer {
     max-width: 240px !important;
+}
+
+.visitor-map-body #mmvst_a {
+    cursor: default;
+    text-decoration: none;
+}
+
+.visitor-map-body #mmvst_a * {
+    cursor: default;
 }
 
 .map-placeholder {

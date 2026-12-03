@@ -1,7 +1,6 @@
 /* UI interactions: windows, accordions, scroll reveal, lightbox */
 
 function initCustomCursor() {
-    return;
     if (window.matchMedia('(pointer: coarse)').matches) return;
     if (document.body.dataset.cursorInit) return;
     document.body.dataset.cursorInit = 'true';
@@ -151,7 +150,6 @@ function initMacWindows() {
 }
 
 function initBackgroundParticles() {
-    return;
     const canvas = document.getElementById('bg-canvas');
     if (!canvas || canvas.dataset.init) return;
     canvas.dataset.init = 'true';
@@ -279,8 +277,17 @@ function initVisitorMap() {
             el.style.visibility = 'visible';
             el.style.opacity = '1';
         });
+        const link = document.getElementById('mmvst_a');
+        if (link) {
+            link.removeAttribute('href');
+            link.setAttribute('role', 'presentation');
+        }
         window.dispatchEvent(new Event('scroll'));
     };
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('#mmvst_a, .visitor-map-body a[href*="mapmyvisitors"]');
+        if (link) e.preventDefault();
+    });
     window.addEventListener('load', () => setTimeout(showGlobe, 300));
     setTimeout(showGlobe, 1500);
 }
