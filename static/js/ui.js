@@ -1,41 +1,7 @@
 /* UI interactions: windows, accordions, scroll reveal, lightbox */
 
 function initCustomCursor() {
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-    if (document.body.dataset.cursorInit) return;
-    document.body.dataset.cursorInit = 'true';
-
-    const cursor = document.createElement('div');
-    cursor.className = 'custom-cursor';
-    document.body.appendChild(cursor);
-    document.body.classList.add('custom-cursor-active');
-
-    let mouseX = -100;
-    let mouseY = -100;
-    let rafId = 0;
-
-    const render = () => {
-        rafId = 0;
-        cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-    };
-
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if (!rafId) rafId = requestAnimationFrame(render);
-    }, { passive: true });
-
-    let isHover = false;
-    document.addEventListener('mouseover', (e) => {
-        const next = !!e.target.closest('a, button, .mac-tab, .pub-header, .traffic-light, input, textarea, [role="button"]');
-        if (next !== isHover) {
-            isHover = next;
-            cursor.classList.toggle('hover', next);
-        }
-    }, { passive: true });
-
-    document.addEventListener('mousedown', () => cursor.classList.add('pressed'), { passive: true });
-    document.addEventListener('mouseup', () => cursor.classList.remove('pressed'), { passive: true });
+    /* Keep native system cursor */
 }
 
 function initMenuBar() {
@@ -149,14 +115,12 @@ function initBackgroundParticles() {
     const colStep = 24;
     let drops = [];
     let timer = 0;
-    let scrolling = false;
-    let scrollTimer = 0;
 
     function palette() {
         const light = document.documentElement.getAttribute('data-theme') === 'light';
         return light
-            ? { fade: 'rgba(232, 236, 244, 0.2)', bright: 'rgba(0, 113, 227, 0.5)', dim: 'rgba(0, 113, 227, 0.14)', clear: '#e8ecf4' }
-            : { fade: 'rgba(5, 5, 5, 0.16)', bright: 'rgba(0, 255, 65, 0.68)', dim: 'rgba(0, 255, 65, 0.15)', clear: '#050505' };
+            ? { fade: 'rgba(232, 236, 244, 0.18)', bright: 'rgba(0, 113, 227, 0.52)', dim: 'rgba(0, 113, 227, 0.14)', clear: '#e8ecf4' }
+            : { fade: 'rgba(5, 5, 5, 0.12)', bright: 'rgba(0, 255, 65, 0.7)', dim: 'rgba(0, 255, 65, 0.16)', clear: '#050505' };
     }
 
     function resize() {
@@ -172,7 +136,7 @@ function initBackgroundParticles() {
     }
 
     function draw() {
-        if (scrolling || document.hidden) return;
+        if (document.hidden) return;
         const cw = canvas.width;
         const ch = canvas.height;
         const p = palette();
@@ -183,13 +147,13 @@ function initBackgroundParticles() {
             const y = drops[i];
             ctx.fillStyle = Math.random() > 0.96 ? p.bright : p.dim;
             ctx.fillText(Math.random() > 0.5 ? '1' : '0', i * colStep, y * fontSize);
-            if (y * fontSize > ch && Math.random() > 0.97) drops[i] = 0;
-            else drops[i] += 0.7;
+            if (y * fontSize > ch && Math.random() > 0.975) drops[i] = 0;
+            else drops[i] += 0.55;
         }
     }
 
     function start() {
-        if (!timer) timer = setInterval(draw, 95);
+        if (!timer) timer = setInterval(draw, 55);
     }
 
     function stop() {
@@ -198,12 +162,6 @@ function initBackgroundParticles() {
             timer = 0;
         }
     }
-
-    window.addEventListener('scroll', () => {
-        scrolling = true;
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => { scrolling = false; }, 160);
-    }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) stop();
