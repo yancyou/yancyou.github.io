@@ -37,7 +37,6 @@ const SELECTED_PUBLICATIONS = [
     'Loopback Transformer: Towards a Unified View of Residual Looped Transformers',
     'Test-Time Training with Next-Token Prediction',
     'STEPS: Selective On-Policy Self-Distillation for Reasoning',
-    'Text-to-(Single-or-Multi)-SQL: Bridging Real-World Needs with Spider',
 ];
 
 function limitPublications(html, selectedTitles) {

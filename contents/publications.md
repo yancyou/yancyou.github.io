@@ -42,7 +42,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
      <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Zefan Cai<span class="author-marker">*</span>, Chenlong Zhang, Cheng Luo, Ke Wan, Junjie Hu<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>Under Review</em>
+    <em>ICLR 2027</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
@@ -115,7 +115,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
     Jiaxuan Wang, <strong>Xuan Ouyang</strong>, Zhiyu Chen, Yulan Hu<span class="author-marker">†</span>, Lan-Zhe Guo<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>Under Review</em>
+    <em>ICLR 2027</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
