@@ -2,6 +2,31 @@ For full paper list (not now, but I'm sure there will be more great work in the 
 
 <div class="publication-item">
   <div class="publication-title">
+    <h3>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</h3>
+    <button class="abstract-btn">Abstract</button>
+  </div>
+  <div class="publication-meta">
+    MiniMax Team (including <strong>Xuan Ouyang</strong>)
+  </div>
+  <div class="publication-venue">
+    <em>MiniMax Technical Report, 2026</em>
+  </div>
+  <div class="publication-abstract">
+    <span class="abstract-title">Abstract:</span>
+    We present MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window. To continue scaling model intelligence, we maximize compute efficiency through deep model-system co-design while expanding our usable compute capacity across a broader range of accelerators. Through hardware-aware model design, we push training and inference workloads to the hardware power wall, achieving high compute utilization. To mitigate HBM capacity constraints across diverse hardware, we introduce MiniMax Sparse Attention 2 (MSA2) alongside MFlashKV, enabling runtime KV caches to be offloaded directly to SSDs without compromising latency. Building on these foundations, we adopt a scale-out-then-scale-in strategy to scale the compute devoted to reinforcement learning: we scale out across multiple clusters, collaborating with domain experts to train specialized models in parallel, and then scale in by consolidating their capabilities into a single unified model via multi-teacher on-policy distillation. Evaluations show that M4 advances the intelligence frontier of open-weight models, demonstrating competitive performance on long-horizon coding and agentic tasks while delivering high inference efficiency.
+  </div>
+  <div class="publication-links">
+    <a href="https://arxiv.org/pdf/2612.11484" target="_blank">
+      <i class="bi bi-file-earmark-text"></i> Paper
+    </a>
+    <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">
+      <i class="bi bi-github"></i> Code
+    </a>
+  </div>
+</div>
+
+<div class="publication-item">
+  <div class="publication-title">
     <h3>OPUS: Towards Efficient and Principled Data Selection in Large Language Model Pre-training in Every Iteration</h3>
     <button class="abstract-btn">Abstract</button>
   </div>
@@ -20,9 +45,6 @@ For full paper list (not now, but I'm sure there will be more great work in the 
     </a>
     <a href="javascript:void(0);" target="_blank">
       <i class="bi bi-github"></i> Code
-    </a>
-    <a href="https://gszfwsb.notion.site/OPUS-Towards-Efficient-and-Principled-Data-Selection-in-Large-Language-Model-Pre-training-in-Every--2dadcecbab9e80d2b34bcceaa926bb1e" class="project-link" target="_blank">
-      <i class="bi bi-journal-text"></i> Blog
     </a>
     <a href="https://yancyou.github.io/OPUS_page/" target="_blank">
       <i class="bi bi-globe"></i> Project Website

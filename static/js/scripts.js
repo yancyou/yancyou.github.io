@@ -36,6 +36,7 @@ const SELECTED_PUBLICATIONS = [
     'OPUS: Towards Efficient and Principled Data Selection',
     'Loopback Transformer: Towards a Unified View of Residual Looped Transformers',
     'Test-Time Training with Next-Token Prediction',
+    'MiniMax-M4: Scaling Model Intelligence Under Compute Constraints',
     'STEPS: Selective On-Policy Self-Distillation for Reasoning',
 ];
 
@@ -77,6 +78,7 @@ window.addEventListener('DOMContentLoaded', () => {
             { name: 'about', target: 'about-md' },
             { name: 'publications', target: 'publications-preview-md', selected: SELECTED_PUBLICATIONS },
             { name: 'project', target: 'project-md', filterOpus: true },
+            { name: 'blog', target: 'blog-md' },
             { name: 'awards', target: 'awards-md' },
             { name: 'service', target: 'service-md' },
             { name: 'news', target: 'news-md' },
