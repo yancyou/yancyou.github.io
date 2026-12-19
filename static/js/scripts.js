@@ -13,14 +13,14 @@ const TAB_FILES = {
 
 function parseNewsToTimeline(markdown) {
     const lines = markdown.split('\n').filter(line => line.trim().startsWith('-'));
-    let html = '<div class="news-timeline news-always-open">';
+    let html = '<div class="news-timeline news-always-open news-compact">';
     lines.forEach((line, i) => {
         const match = line.match(/^-\s+\*\*(.+?)\*\*:\s*(.+)$/);
         if (match) {
             const date = match[1];
             const content = marked.parseInline(match[2]);
             html += `
-                <div class="news-item open">
+                <div class="news-item open${i >= 2 ? ' news-item-older' : ''}">
                     <div class="news-header">
                         <span class="news-date">${date}</span>
                     </div>
@@ -28,6 +28,13 @@ function parseNewsToTimeline(markdown) {
                 </div>`;
         }
     });
+    if (lines.length > 2) {
+        html += `
+            <button class="news-toggle" type="button" aria-expanded="false">
+                <span>Show ${lines.length - 2} older updates</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>`;
+    }
     html += '</div>';
     return html;
 }
@@ -57,16 +64,6 @@ function limitPublications(html, selectedTitles) {
     return wrapper.innerHTML;
 }
 
-function filterOpusProject(html) {
-    const wrapper = document.createElement('div');
-    wrapper.innerHTML = html;
-    wrapper.querySelectorAll('.project-card').forEach(card => {
-        const title = card.querySelector('.project-title')?.textContent?.trim();
-        if (title !== 'OPUS') card.remove();
-    });
-    return wrapper.innerHTML;
-}
-
 window.addEventListener('DOMContentLoaded', () => {
     marked.use({ mangle: false, headerIds: false });
 
@@ -77,7 +74,6 @@ window.addEventListener('DOMContentLoaded', () => {
         : [
             { name: 'about', target: 'about-md' },
             { name: 'publications', target: 'publications-preview-md', selected: SELECTED_PUBLICATIONS },
-            { name: 'project', target: 'project-md', filterOpus: true },
             { name: 'blog', target: 'blog-md' },
             { name: 'awards', target: 'awards-md' },
             { name: 'service', target: 'service-md' },
@@ -86,7 +82,7 @@ window.addEventListener('DOMContentLoaded', () => {
             { name: 'fun-tidbits', target: 'fun-tidbits-md' },
         ];
 
-    const promises = sectionsToLoad.map(({ name, target, selected, filterOpus }) =>
+    const promises = sectionsToLoad.map(({ name, target, selected }) =>
         fetch(content_dir + name + '.md')
             .then(response => response.text())
             .then(markdown => {
@@ -98,7 +94,6 @@ window.addEventListener('DOMContentLoaded', () => {
                 } else {
                     let html = marked.parse(markdown);
                     if (selected) html = limitPublications(html, selected);
-                    if (filterOpus) html = filterOpusProject(html);
                     el.innerHTML = html;
                 }
             })

@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc">
+  <title id="title">OPUS technical blog cover</title>
+  <desc id="desc">A dark technical illustration showing candidate data flowing through optimizer-aware projection into an efficient model update.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08100d"/>
+      <stop offset="0.52" stop-color="#0b1018"/>
+      <stop offset="1" stop-color="#10121b"/>
+    </linearGradient>
+    <radialGradient id="greenGlow" cx="0" cy="0" r="1" gradientTransform="translate(1180 190) rotate(145) scale(620 430)">
+      <stop offset="0" stop-color="#00ff6a" stop-opacity=".2"/>
+      <stop offset=".62" stop-color="#00ff6a" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#00ff6a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueGlow" cx="0" cy="0" r="1" gradientTransform="translate(280 690) rotate(-35) scale(600 360)">
+      <stop offset="0" stop-color="#1689ff" stop-opacity=".2"/>
+      <stop offset=".7" stop-color="#1689ff" stop-opacity=".025"/>
+      <stop offset="1" stop-color="#1689ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00ff6a"/>
+      <stop offset="1" stop-color="#1b8cff"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17201d"/>
+      <stop offset="1" stop-color="#101620"/>
+    </linearGradient>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#90a59c" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1l10 5-10 5z" fill="#33dd8a"/>
+    </marker>
+  </defs>
+  <style>
+    .ambient-green { animation: ambientGreen 6s ease-in-out infinite; }
+    .ambient-blue { animation: ambientBlue 7s ease-in-out infinite reverse; }
+    .status-dot { animation: statusPulse 2.4s ease-in-out infinite; }
+    .status-dot:nth-child(2) { animation-delay: .35s; }
+    .status-dot:nth-child(3) { animation-delay: .7s; }
+    .candidate-card { animation: cardBreathe 4s ease-in-out infinite; }
+    .candidate-b { animation-delay: .7s; }
+    .candidate-c { animation-delay: 1.4s; }
+    .data-flow {
+      stroke-dasharray: 14 18;
+      animation: flowDash 1.25s linear infinite;
+    }
+    .flow-particle { filter: url(#softGlow); }
+    .ring-a { animation: ringPulse 3.2s ease-in-out infinite; }
+    .ring-b { animation: ringPulse 3.2s ease-in-out .55s infinite; }
+    .core {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: corePulse 2.2s ease-in-out infinite;
+    }
+    .orbit-dots {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbit 9s linear infinite;
+    }
+    .chart-line {
+      stroke-dasharray: 430;
+      stroke-dashoffset: 430;
+      animation: chartDraw 4.2s ease-in-out infinite;
+    }
+    .chart-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotPulse 2.2s ease-in-out infinite;
+    }
+    .chart-dot:nth-child(2) { animation-delay: .25s; }
+    .chart-dot:nth-child(3) { animation-delay: .5s; }
+    .chart-dot:nth-child(4) { animation-delay: .75s; }
+    @keyframes ambientGreen {
+      0%, 100% { opacity: .76; }
+      50% { opacity: 1; }
+    }
+    @keyframes ambientBlue {
+      0%, 100% { opacity: .68; }
+      50% { opacity: .95; }
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: .28; }
+      50% { opacity: 1; }
+    }
+    @keyframes cardBreathe {
+      0%, 100% { opacity: .72; }
+      50% { opacity: 1; }
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -32; }
+    }
+    @keyframes ringPulse {
+      0%, 100% { opacity: .45; }
+      50% { opacity: 1; }
+    }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(.88); opacity: .7; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+    @keyframes orbit {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes chartDraw {
+      0%, 12% { stroke-dashoffset: 430; opacity: .3; }
+      58%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(.78); opacity: .55; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-green, .ambient-blue, .status-dot, .candidate-card,
+      .data-flow, .ring-a, .ring-b, .core, .orbit-dots, .chart-line, .chart-dot {
+        animation: none !important;
+      }
+      .chart-line { stroke-dashoffset: 0; }
+      .flow-particle { display: none; }
+    }
+  </style>
+
+  <rect width="1600" height="760" fill="url(#bg)"/>
+  <rect class="ambient-green" width="1600" height="760" fill="url(#greenGlow)"/>
+  <rect class="ambient-blue" width="1600" height="760" fill="url(#blueGlow)"/>
+  <rect width="1600" height="760" fill="url(#grid)"/>
+
+  <g opacity=".55">
+    <circle class="status-dot" cx="1420" cy="94" r="3" fill="#00ff6a"/>
+    <circle class="status-dot" cx="1450" cy="94" r="3" fill="#00ff6a"/>
+    <circle class="status-dot" cx="1480" cy="94" r="3" fill="#00ff6a"/>
+    <path d="M1340 94h52" stroke="#00ff6a" stroke-opacity=".48"/>
+  </g>
+
+  <text x="92" y="164" fill="#f3f7f5" font-family="Inter, Arial, sans-serif" font-size="106" font-weight="760" letter-spacing="-5">OPUS</text>
+  <text x="96" y="213" fill="#aebbb6" font-family="Inter, Arial, sans-serif" font-size="25" letter-spacing=".2">Optimizer-aware Projected Utility Selection</text>
+
+  <g transform="translate(94 328)">
+    <text x="0" y="0" fill="#65736d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="1.5">CANDIDATE DATA</text>
+
+    <g class="candidate-card candidate-a" transform="translate(0 28)">
+      <rect width="300" height="62" rx="12" fill="url(#card)" stroke="#d7e4de" stroke-opacity=".13"/>
+      <circle cx="28" cy="31" r="9" fill="#00ff6a" fill-opacity=".72"/>
+      <rect x="52" y="20" width="126" height="7" rx="3.5" fill="#cfe0d8" fill-opacity=".52"/>
+      <rect x="52" y="36" width="196" height="6" rx="3" fill="#cfe0d8" fill-opacity=".18"/>
+      <text x="265" y="36" fill="#70ffab" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">0.91</text>
+    </g>
+    <g class="candidate-card candidate-b" transform="translate(20 103)" opacity=".8">
+      <rect width="300" height="62" rx="12" fill="url(#card)" stroke="#d7e4de" stroke-opacity=".1"/>
+      <circle cx="28" cy="31" r="9" fill="#178bff" fill-opacity=".76"/>
+      <rect x="52" y="20" width="174" height="7" rx="3.5" fill="#cfe0d8" fill-opacity=".42"/>
+      <rect x="52" y="36" width="122" height="6" rx="3" fill="#cfe0d8" fill-opacity=".16"/>
+      <text x="265" y="36" fill="#7fbaff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">0.74</text>
+    </g>
+    <g class="candidate-card candidate-c" transform="translate(40 178)" opacity=".56">
+      <rect width="300" height="62" rx="12" fill="url(#card)" stroke="#d7e4de" stroke-opacity=".08"/>
+      <circle cx="28" cy="31" r="9" fill="#ffb24c" fill-opacity=".66"/>
+      <rect x="52" y="20" width="104" height="7" rx="3.5" fill="#cfe0d8" fill-opacity=".34"/>
+      <rect x="52" y="36" width="182" height="6" rx="3" fill="#cfe0d8" fill-opacity=".13"/>
+      <text x="265" y="36" fill="#d9a25d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">0.48</text>
+    </g>
+  </g>
+
+  <path class="data-flow" d="M475 490h144" fill="none" stroke="url(#line)" stroke-width="3" stroke-opacity=".78" marker-end="url(#arrow)"/>
+  <circle class="flow-particle" cy="490" r="4" fill="#70ffab">
+    <animate attributeName="cx" values="475;619" dur="1.8s" begin="0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="flow-particle" cy="490" r="3" fill="#70ffab">
+    <animate attributeName="cx" values="475;619" dur="1.8s" begin=".9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="1.8s" begin=".9s" repeatCount="indefinite"/>
+  </circle>
+  <text x="500" y="474" fill="#71817a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1">SCORE</text>
+
+  <g transform="translate(698 384)">
+    <circle cx="112" cy="112" r="112" fill="#0c1713" stroke="#00ff6a" stroke-opacity=".32" stroke-width="2"/>
+    <circle class="ring-a" cx="112" cy="112" r="82" fill="none" stroke="#1689ff" stroke-opacity=".26"/>
+    <circle class="ring-b" cx="112" cy="112" r="52" fill="none" stroke="#00ff6a" stroke-opacity=".22"/>
+    <path d="M33 140L190 84M54 58l118 108" stroke="#8ba49a" stroke-opacity=".18"/>
+    <circle class="core" cx="112" cy="112" r="9" fill="#00ff6a" filter="url(#softGlow)"/>
+    <g class="orbit-dots">
+      <circle cx="84" cy="78" r="5" fill="#1689ff"/>
+      <circle cx="153" cy="96" r="5" fill="#00ff6a"/>
+      <circle cx="135" cy="153" r="5" fill="#ffb24c"/>
+    </g>
+    <text x="112" y="255" fill="#75ffad" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="2">OPTIMIZER SPACE</text>
+  </g>
+
+  <path class="data-flow" d="M942 490h142" fill="none" stroke="url(#line)" stroke-width="3" stroke-opacity=".78" marker-end="url(#arrow)"/>
+  <circle class="flow-particle" cy="490" r="4" fill="#70ffab">
+    <animate attributeName="cx" values="942;1084" dur="1.8s" begin=".35s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="1.8s" begin=".35s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="flow-particle" cy="490" r="3" fill="#70ffab">
+    <animate attributeName="cx" values="942;1084" dur="1.8s" begin="1.25s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="1.25s" repeatCount="indefinite"/>
+  </circle>
+  <text x="972" y="474" fill="#71817a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1">SELECT</text>
+
+  <g transform="translate(1144 348)">
+    <rect width="356" height="292" rx="24" fill="#101821" stroke="#178bff" stroke-opacity=".26"/>
+    <text x="30" y="48" fill="#71817a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="1.5">EFFECTIVE UPDATE</text>
+    <path d="M32 224h286M50 238V78" stroke="#83968e" stroke-opacity=".2"/>
+    <path class="chart-line" d="M52 204C98 194 122 199 154 164c34-37 60-21 92-66 16-23 42-19 69-49" fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#00ff6a">
+      <circle class="chart-dot" cx="52" cy="204" r="6"/>
+      <circle class="chart-dot" cx="154" cy="164" r="6"/>
+      <circle class="chart-dot" cx="246" cy="98" r="6"/>
+      <circle class="chart-dot" cx="315" cy="49" r="6" filter="url(#softGlow)"/>
+    </g>
+    <rect x="30" y="252" width="142" height="18" rx="9" fill="#00ff6a" fill-opacity=".1"/>
+    <text x="42" y="265" fill="#70ffab" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1">EVERY ITERATION</text>
+  </g>
+
+  <g transform="translate(94 694)">
+    <rect width="1410" height="1" fill="#8da39a" fill-opacity=".15"/>
+    <text x="0" y="36" fill="#5f6e68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.2">DYNAMIC SELECTION</text>
+    <text x="210" y="36" fill="#394842" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">/</text>
+    <text x="242" y="36" fill="#5f6e68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.2">OPTIMIZER AWARE</text>
+    <text x="448" y="36" fill="#394842" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">/</text>
+    <text x="480" y="36" fill="#5f6e68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.2">LLM PRE-TRAINING</text>
+  </g>
+</svg>

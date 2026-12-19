@@ -1,22 +1,19 @@
-<div class="projects-grid blog-grid">
-
-<article class="project-card blog-card">
-  <div class="project-image">
-    <img src="static/assets/img/projects/OPUS.png" alt="OPUS">
-  </div>
-  <div class="project-content">
-    <div class="project-header">
-      <h3 class="project-title">OPUS: Optimizer-Aware Data Selection for LLM Pre-training</h3>
-    </div>
-    <p class="project-description">
-      A technical introduction to OPUS (Optimizer-aware Projected Utility Selection), our principled framework for dynamic data selection at every iteration of large language model pre-training.
-    </p>
-    <div class="project-links">
-      <a href="https://gszfwsb.notion.site/OPUS-Towards-Efficient-and-Principled-Data-Selection-in-Large-Language-Model-Pre-training-in-Every--2dadcecbab9e80d2b34bcceaa926bb1e" class="project-link" target="_blank">
-        <i class="bi bi-journal-text"></i> Read Blog
-      </a>
-    </div>
-  </div>
-</article>
-
+<div class="blog-editorial">
+  <article class="project-card blog-editorial-card">
+    <a href="https://gszfwsb.notion.site/OPUS-Towards-Efficient-and-Principled-Data-Selection-in-Large-Language-Model-Pre-training-in-Every--2dadcecbab9e80d2b34bcceaa926bb1e" class="blog-editorial-link" target="_blank">
+      <figure class="blog-editorial-figure">
+        <img src="static/assets/img/projects/opus-blog-cover.svg" alt="OPUS optimizer-aware data-selection cover">
+      </figure>
+      <div class="blog-editorial-copy">
+        <div class="blog-editorial-meta">
+          <time datetime="2025-12">December 2025</time>
+        </div>
+        <h3>OPUS: Optimizer-Aware Data Selection for LLM Pre-training</h3>
+        <p>
+          How can every pre-training step choose data that best serves the optimizer? A technical introduction to OPUS—our principled framework for dynamic, optimizer-aware data selection in every iteration of LLM pre-training.
+        </p>
+        <span class="blog-editorial-read">Read article <i class="bi bi-arrow-right"></i></span>
+      </div>
+    </a>
+  </article>
 </div>

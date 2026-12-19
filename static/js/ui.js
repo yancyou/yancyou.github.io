@@ -391,7 +391,26 @@ function initTabPanelResize() {
 }
 
 function initNewsAccordion() {
-    // News is always fully expanded; no accordion toggle needed
+    document.querySelectorAll('.news-compact').forEach(timeline => {
+        if (timeline.dataset.compactInit) return;
+        timeline.dataset.compactInit = 'true';
+
+        const toggle = timeline.querySelector('.news-toggle');
+        const olderItems = timeline.querySelectorAll('.news-item-older');
+        if (!toggle || !olderItems.length) return;
+
+        toggle.addEventListener('click', () => {
+            const expanded = timeline.classList.toggle('expanded');
+            toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            toggle.querySelector('span').textContent = expanded
+                ? 'Show less'
+                : `Show ${olderItems.length} older updates`;
+
+            if (expanded) {
+                olderItems.forEach(item => item.classList.add('revealed'));
+            }
+        });
+    });
 }
 
 function initMacTabs() {
@@ -844,14 +863,14 @@ function initTerminalProjects() {
                     about: '#',
                     pubs: '#selected-publications',
                     publications: '#selected-publications',
-                    projects: '#projects',
+                    blog: '#blog',
                     news: '#news-section',
                     extras: '#extras',
                 };
                 const target = map[arg.toLowerCase()];
                 if (!target) {
                     printError(`goto: unknown section "${arg || '(empty)'}"`);
-                    printInfo('Try: about, pubs, projects, extras');
+                    printInfo('Try: about, pubs, blog, extras');
                 } else {
                     printInfo(`Navigating to ${arg} ...`);
                     closeTerminal();
