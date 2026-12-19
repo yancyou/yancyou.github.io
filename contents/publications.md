@@ -8,7 +8,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
   <div class="publication-meta">
      <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Shaobo Wang<span class="author-marker">*</span>,  Tianyi Xu<span class="author-marker">*</span>, Yuzheng Hu, Jialin Liu, Guo Chen, Tianyu Zhang, Junhao Zheng, Kexin Yang, Xingzhang Ren<span class="author-marker">†</span>, Dayiheng Liu<span class="author-marker">†</span>, Linfeng Zhang†<span class="author-marker">†</span>
   </div>
-   <div class="publication-highlight">🏆 ICML 2026, Oral(Top 0.7%).</div>
+   <div class="publication-highlight">🏆 International Conference on Machine Learning (ICML), 2026, Oral (Top 0.7%).</div>
   <div class="publication-highlight">Top #1 Paper of the day at <a href="https://huggingface.co/papers/month/2026-02" target="_blank">Hugging Face Daily and Monthly Papers</a> (Feb.11 2026).</div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
@@ -42,7 +42,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
      <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Zefan Cai<span class="author-marker">*</span>, Chenlong Zhang, Cheng Luo, Ke Wan, Junjie Hu<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>ICLR 2027</em>
+    <em>International Conference on Learning Representations (ICLR), 2027</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
@@ -70,9 +70,9 @@ For full paper list (not now, but I'm sure there will be more great work in the 
      <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Zefan Cai<span class="author-marker">*</span>, Junjie Hu<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>EMNLP 2026 (Findings)</em>
+    <em>Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026 (Findings)</em>
   </div>
-  <div class="publication-highlight"><a href="https://wdlctc.github.io/efficient-reasoning-2026/" target="_blank">Workshop on Efficient Reasoning @ COLM 2026, Spotlight</a></div>
+  <div class="publication-highlight"><a href="https://wdlctc.github.io/efficient-reasoning-2026/" target="_blank">Workshop on Efficient Reasoning at the Conference on Language Modeling (COLM), 2026, Spotlight</a></div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
     Next-token prediction is the self-supervised signal that trains language models,
@@ -115,7 +115,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
     Jiaxuan Wang, <strong>Xuan Ouyang</strong>, Zhiyu Chen, Yulan Hu<span class="author-marker">†</span>, Lan-Zhe Guo<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>ICLR 2027</em>
+    <em>International Conference on Learning Representations (ICLR), 2027</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
@@ -140,7 +140,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
     Shaobo Wang<span class="author-marker">*</span>, Tianle Niu<span class="author-marker">*</span>, <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Xintong Li, Zhengkun Ge, Yue Min, Xiaoqian Liu, Hankun Wang, Linfeng Zhang<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>ACL 2026(Findings) Long Paper</em>
+    <em>Annual Meeting of the Association for Computational Linguistics (ACL), 2026 (Findings), Long Paper</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
@@ -215,7 +215,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
     <strong>Xuan Ouyang</strong><span class="author-marker">*</span>, Yujian Gan<span class="author-marker">*</span>, Yuxi Lin<span class="author-marker"></span>, Zhilin Zhang, Jinxia Xie, Vassilis Routsis<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>EMNLP 2026 (Findings)</em>
+    <em>Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026 (Findings)</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
@@ -240,7 +240,7 @@ For full paper list (not now, but I'm sure there will be more great work in the 
     Tianyi Xu, Yaolun Zhang, <strong>Xuan Ouyang</strong>, Huazheng Wang<span class="author-marker">†</span>
   </div>
   <div class="publication-venue">
-    <em>EMNLP 2026 (Findings)</em>
+    <em>Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026 (Findings)</em>
   </div>
   <div class="publication-abstract">
     <span class="abstract-title">Abstract:</span>
